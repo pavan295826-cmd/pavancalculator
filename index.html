@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 15px;
+  }
+
+  .calculator {
+    background: #111;
+    padding: 15px;
+    border-radius: 14px;
+    width: 330px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  .display {
+    width: 100%;
+    height: 55px;
+    font-size: 22px;
+    text-align: right;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: black;
+    color: #00ff9c;
+    margin-bottom: 10px;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  button {
+    height: 45px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #333;
+    color: white;
+    transition: transform 0.1s, background 0.3s;
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  .equal {
+    grid-column: span 2;
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>Scientific Calculator</h1>
+
+  <div class="calculator">
+    <input type="text" id="display" class="display" readonly>
+
+    <div class="buttons">
+      <button onclick="clearDisplay(this)">C</button>
+      <button onclick="deleteChar(this)">DEL</button>
+      <button onclick="appendValue('(', this)">(</button>
+      <button onclick="appendValue(')', this)">)</button>
+
+      <button onclick="appendValue('sin(', this)">sin</button>
+      <button onclick="appendValue('cos(', this)">cos</button>
+      <button onclick="appendValue('tan(', this)">tan</button>
+      <button onclick="appendValue('/', this)">÷</button>
+
+      <button onclick="appendValue('log(', this)">log</button>
+      <button onclick="appendValue('Math.sqrt(', this)">√</button>
+      <button onclick="appendValue('**2', this)">x²</button>
+      <button onclick="appendValue('*', this)">×</button>
+
+      <button onclick="appendValue('7', this)">7</button>
+      <button onclick="appendValue('8', this)">8</button>
+      <button onclick="appendValue('9', this)">9</button>
+      <button onclick="appendValue('-', this)">−</button>
+
+      <button onclick="appendValue('4', this)">4</button>
+      <button onclick="appendValue('5', this)">5</button>
+      <button onclick="appendValue('6', this)">6</button>
+      <button onclick="appendValue('+', this)">+</button>
+
+      <button onclick="appendValue('1', this)">1</button>
+      <button onclick="appendValue('2', this)">2</button>
+      <button onclick="appendValue('3', this)">3</button>
+      <button onclick="appendValue('.', this)">.</button>
+
+      <button onclick="appendValue('0', this)">0</button>
+      <button onclick="appendValue('Math.PI', this)">π</button>
+      <button onclick="appendValue('Math.E', this)">e</button>
+      <button onclick="calculate(this)" class="equal">=</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById("display");
+
+  function randomColor(btn) {
+    const color = `hsl(${Math.random() * 360}, 80%, 55%)`;
+    btn.style.background = color;
+  }
+
+  function appendValue(value, btn) {
+    randomColor(btn);
+    display.value += value;
+  }
+
+  function clearDisplay(btn) {
+    randomColor(btn);
+    display.value = "";
+  }
+
+  function deleteChar(btn) {
+    randomColor(btn);
+    display.value = display.value.slice(0, -1);
+  }
+
+  function calculate(btn) {
+    randomColor(btn);
+    try {
+      display.value = eval(display.value);
+    } catch {
+      display.value = "Error";
+    }
+  }
+</script>
+</body>
+</html>
